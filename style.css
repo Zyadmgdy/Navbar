@@ -1,0 +1,466 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f4f6f9;
+  transition: all 0.5s ease;
+}
+
+/* Navbar */
+.navbar {
+  background: #222831;
+  color: #EEEEEE;
+  padding: 15px 25px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+  transition: all 0.5s ease;
+}
+
+/* Brand (Logo + Name) */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* مسافة بين الصورة والنص */
+}
+
+/* Logo */
+.logo-img {
+  width: 60px;   /* كبرنا اللوجو */
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.5s ease;
+}
+
+.logo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.logo-img:hover img {
+  transform: scale(1.1);
+}
+
+/* Brand Name */
+.nav-logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #00ADB5;
+  transition: color 0.5s ease;
+}
+
+/* Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #EEEEEE;
+  font-size: 16px;
+  position: relative;
+  transition: color 0.5s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #00ADB5;
+  transition: width 0.5s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cart-link,
+.login-link {
+  text-decoration: none;
+  color: #EEEEEE;
+  font-size: 15px;
+  transition: color 0.5s ease;
+}
+
+.cart-link:hover,
+.login-link:hover {
+  color: #00ADB5;
+}
+
+
+/* ===== DARK MODE ===== */
+body.dark {
+  background: #222831;
+  color: #EEEEEE;
+}
+
+/* Navbar */
+body.dark .navbar {
+  background: #393E46;
+}
+.dark-btn {
+  background: #00ADB5;
+  color: white; 
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.dark-btn:hover {
+  background: #00969c;
+  transform: scale(1.1);
+}
+
+/* Links */
+body.dark .nav-links a,
+body.dark .cart-link,
+body.dark .login-link {
+  color: #EEEEEE;
+}
+
+body.dark .nav-links a:hover,
+body.dark .cart-link:hover,
+body.dark .login-link:hover {
+  color: #00ADB5;
+}
+
+/* Cards */
+body.dark .card {
+  background: #393E46;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+body.dark .card p {
+  color: #dcdcdc;
+}
+
+/* Price */
+body.dark .price {
+  color: #00ADB5;
+}
+
+/* Button */
+body.dark .btn {
+  background: #00ADB5;
+}
+
+body.dark .btn:hover {
+  background: #008b92;
+}
+
+/* Auth Container */
+.auth-container {
+  display: none;
+  position: fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* Auth Box */
+.auth-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from {opacity:0; transform: translateY(-30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.auth-box h2 {
+  color: #00ADB5;
+  margin-bottom: 20px;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 2px solid #ccc;
+  font-size: 16px;
+  transition: border 0.3s;
+}
+
+.auth-box input:focus {
+  border-color: #00ADB5;
+  outline: none;
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 12px;
+  background: #00ADB5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.auth-box button:hover {
+  background: #00969c;
+  transform: scale(1.05);
+}
+
+.auth-box p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.auth-box span {
+  color: #00ADB5;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.auth-box span:hover {
+  text-decoration: underline;
+}
+
+/* Dark Mode */
+body.dark .auth-box {
+  background: #393E46;
+  color: #EEEEEE;
+}
+
+body.dark .auth-box input {
+  background: #222831;
+  color: #EEEEEE;
+  border-color: #555;
+}
+
+body.dark .auth-box button {
+  background: #00ADB5;
+}
+
+body.dark .auth-box button:hover {
+  background: #008b92;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  cursor: pointer;
+}
+
+.user-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #00ADB5;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.user-name {
+  color: #EEEEEE;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.user-profile:hover .user-dropdown {
+  display: block;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: #222831;
+  padding: 10px 0;
+  border-radius: 8px;
+  display: none;
+  min-width: 120px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.user-dropdown a {
+  display: block;
+  color: #EEEEEE;
+  text-decoration: none;
+  padding: 8px 15px;
+  transition: background 0.3s;
+}
+
+.user-dropdown a:hover {
+  background: #00ADB5;
+  color: white;
+}
+
+/* Login / Signup Button */
+.login-link {
+  text-decoration: none;
+  color: #EEEEEE;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #00ADB5; /* لون الزر */
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease; /* smooth hover effects */
+}
+
+/* Hover Effect */
+.login-link:hover {
+  background-color: #00969c; /* لون عند المرور بالماوس */
+  color: white;
+  transform: translateY(-2px); /* حركة خفيفة للأعلى */
+}
+
+/* Navbar Brand */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* المسافة بين الصورة واسم الموقع */
+}
+
+/* Logo Image */
+.immg {
+  width: 50px;           /* حجم اللوجو */
+  height: 50px;          /* ارتفاع */
+  object-fit: contain;   /* يحافظ على نسبة الصورة */
+  border-radius: 8px;    /* زوايا مدورة */
+  transition: transform 0.5s ease; /* تأثير عند المرور */
+}
+
+/* Hover Effect على اللوجو */
+.immg:hover {
+  transform: scale(1.1); /* يكبر اللوجو قليلًا عند المرور */
+}
+
+/* Brand Name */
+.nav-logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #00ADB5;        /* لون النص */
+  transition: color 0.3s ease;
+}
+
+
+/* عرض المنتجات الكروت  */
+.title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ده اللى بيتحكم في عرض الكروت وحجمها  */
+.products-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1.5fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+  min-height: 35px;
+  overflow: hidden;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+  min-height: 45px;
+  overflow: hidden;
+}
+
+
+.price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #27ae60;
+  margin-bottom: 10px;
+  min-height: 35px;
+}
+
+.btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #3498db;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+
+.btn:hover {
+  background: #2980b9;
+}
